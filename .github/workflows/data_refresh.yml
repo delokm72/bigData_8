@@ -1,0 +1,55 @@
+name: Data Refresh
+
+on:
+  schedule:
+    - cron: "0 6 * * *"
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "Pipeline mode to run"
+        required: true
+        default: "refresh"
+        type: choice
+        options:
+          - refresh
+          - backfill
+
+permissions:
+  contents: write
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    env:
+      DATA_API_BASE_URL: ${{ secrets.DATA_API_BASE_URL }}
+      DATA_API_TOKEN: ${{ secrets.DATA_API_TOKEN }}
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Run selected pipeline mode
+        run: |
+          MODE="${{ github.event.inputs.mode }}"
+          if [ "$MODE" = "backfill" ]; then
+            python scripts/backfill.py
+          else
+            python scripts/refresh.py
+          fi
+
+      - name: Commit refreshed data and logs
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/normalized metadata logs
+          if git diff --cached --quiet; then
+            echo "No refreshed artifacts to commit"
+          else
+            git commit -m "Refresh normalized data"
+            git push
+          fi

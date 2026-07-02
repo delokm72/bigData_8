@@ -1,0 +1,20 @@
+{
+  "series": [
+    {
+      "name": "daily_revenue",
+      "description": "Daily LuxeStyle revenue KPI from the business metrics API.",
+      "endpoint_path": "/series/daily_revenue",
+      "date_field": "date",
+      "value_field": "revenue",
+      "start_date": "2024-01-01"
+    },
+    {
+      "name": "daily_orders",
+      "description": "Daily LuxeStyle order count KPI from the business metrics API.",
+      "endpoint_path": "/series/daily_orders",
+      "date_field": "date",
+      "value_field": "orders_count",
+      "start_date": "2024-01-01"
+    }
+  ]
+}
