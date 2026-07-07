@@ -37,16 +37,16 @@ jobs:
         run: |
           MODE="${{ github.event.inputs.mode }}"
           if [ "$MODE" = "backfill" ]; then
-            python scripts/backfill.py
+            python module8/scripts/backfill.py
           else
-            python scripts/refresh.py
+            python module8/scripts/refresh.py
           fi
 
       - name: Commit refreshed data and logs
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/normalized metadata logs
+          git add module8/data/normalized module8/metadata module8/logs
           if git diff --cached --quiet; then
             echo "No refreshed artifacts to commit"
           else
