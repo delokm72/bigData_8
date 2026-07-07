@@ -26,7 +26,7 @@ Build and deploy a fully automated data refresh pipeline using GitHub Actions, f
 You will:
 
 - prepare a repository structure for an automated data pipeline
-- define at least two data series in `series.json`
+- define at least two data series in `module8/series.json`
 - implement a historical backfill script
 - implement an incremental refresh script
 - run data quality checks before writing output
@@ -40,26 +40,29 @@ You will:
 
 ## Repository Structure
 
-This module intentionally uses root-level folders because GitHub Actions expects workflows at `.github/workflows/`.
+This module keeps the GitHub Actions workflow at `.github/workflows/`, because GitHub Actions only runs workflows from that root location.
+
+All learner-facing Module 8 files are inside the selectable `module8/` folder so repository tree tools that only allow folder selection can select the full assignment package.
 
 ```text
 .
 ├── .github/
 │   └── workflows/
 │       └── data_refresh.yml
-├── data/
-│   └── normalized/
-├── docs/
-│   └── evidence/
-├── logs/
-├── metadata/
-├── scripts/
-│   ├── backfill.py
-│   ├── common.py
-│   └── refresh.py
-├── series.json
-├── TODO.md
-└── module8.py
+└── module8/
+    ├── data/
+    │   └── normalized/
+    ├── docs/
+    │   └── evidence/
+    ├── logs/
+    ├── metadata/
+    ├── scripts/
+    │   ├── backfill.py
+    │   ├── common.py
+    │   └── refresh.py
+    ├── series.json
+    ├── TODO.md
+    └── module8.py
 ```
 
 ---
@@ -71,11 +74,11 @@ Review the provided repository structure.
 The final solution must include:
 
 - separate folders for scripts, normalized data, metadata, logs, and evidence
-- `series.json` defining at least two data series
+- `module8/series.json` defining at least two data series
 - `.github/workflows/data_refresh.yml`
 - no credentials committed to Git
 
-The starter `series.json` uses LuxeStyle-style KPI series:
+The starter `module8/series.json` uses LuxeStyle-style KPI series:
 
 - `daily_revenue`
 - `daily_orders`
@@ -84,7 +87,7 @@ You may keep these or replace them with real course/API series if your task requ
 
 ## API Contract
 
-The scripts expect `DATA_API_BASE_URL` to contain only the API base URL. The per-series path comes from `series.json`.
+The scripts expect `DATA_API_BASE_URL` to contain only the API base URL. The per-series path comes from `module8/series.json`.
 
 For backfill, the script calls:
 
@@ -117,7 +120,7 @@ Each record must contain the fields referenced by the series definition:
 - `date_field`
 - `value_field`
 
-If you use a mock API for local testing, document the mock URL and commands in `TODO.md`.
+If you use a mock API for local testing, document the mock URL and commands in `module8/TODO.md`.
 
 ---
 
@@ -126,17 +129,17 @@ If you use a mock API for local testing, document the mock URL and commands in `
 Complete or modify:
 
 ```text
-scripts/backfill.py
+module8/scripts/backfill.py
 ```
 
 The backfill script should:
 
-1. Read series definitions from `series.json`
+1. Read series definitions from `module8/series.json`
 2. Pull historical data from an API
 3. Run at least one data quality check before saving
-4. Save normalized output in `data/normalized/`
-5. Save metadata in `metadata/`
-6. Write a structured log entry in `logs/pipeline_runs.jsonl`
+4. Save normalized output in `module8/data/normalized/`
+5. Save metadata in `module8/metadata/`
+6. Write a structured log entry in `module8/logs/pipeline_runs.jsonl`
 7. Include a visible success flag
 
 Example command:
@@ -144,7 +147,7 @@ Example command:
 ```bash
 DATA_API_BASE_URL="https://example-api.company.net" \
 DATA_API_TOKEN="token-value" \
-python3 scripts/backfill.py
+python3 module8/scripts/backfill.py
 ```
 
 `DATA_API_TOKEN` may be omitted only if your chosen API or mock API does not require authentication.
@@ -156,12 +159,12 @@ python3 scripts/backfill.py
 Complete or modify:
 
 ```text
-scripts/refresh.py
+module8/scripts/refresh.py
 ```
 
 The refresh script should:
 
-1. Read the same series definitions from `series.json`
+1. Read the same series definitions from `module8/series.json`
 2. Check each API series for data newer than the last successful run
 3. Append only incremental records
 4. Skip append if there is no new data
@@ -191,8 +194,8 @@ The workflow must:
 
 Expected behavior:
 
-- scheduled runs execute `scripts/refresh.py`
-- manual runs can execute either `scripts/backfill.py` or `scripts/refresh.py`
+- scheduled runs execute `module8/scripts/refresh.py`
+- manual runs can execute either `module8/scripts/backfill.py` or `module8/scripts/refresh.py`
 - committed artifacts include only generated data, metadata, and logs, never credentials
 
 Required secrets:
@@ -217,7 +220,7 @@ The pipeline must write a structured log entry after each run containing:
 - warnings
 - outcome: appended, skipped, or failed
 
-Collect evidence in `docs/evidence/` or in `TODO.md`:
+Collect evidence in `module8/docs/evidence/` or in `module8/TODO.md`:
 
 - repository tree output or screenshot
 - full workflow YAML
@@ -235,15 +238,15 @@ Collect evidence in `docs/evidence/` or in `TODO.md`:
 
 ```text
 .github/workflows/data_refresh.yml
-series.json
-scripts/backfill.py
-scripts/refresh.py
-scripts/common.py
-data/normalized/
-metadata/
-logs/
-docs/evidence/
-TODO.md
+module8/series.json
+module8/scripts/backfill.py
+module8/scripts/refresh.py
+module8/scripts/common.py
+module8/data/normalized/
+module8/metadata/
+module8/logs/
+module8/docs/evidence/
+module8/TODO.md
 ```
 
 ---
