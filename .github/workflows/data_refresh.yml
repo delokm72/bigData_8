@@ -35,21 +35,10 @@ jobs:
 
       - name: Run selected pipeline mode
         run: |
-          MODE="${{ github.event.inputs.mode }}"
-          if [ "$MODE" = "backfill" ]; then
-            python module8/scripts/backfill.py
-          else
-            python module8/scripts/refresh.py
-          fi
+          # TODO: Run backfill for manual backfill requests and refresh otherwise.
+          echo "Select and run the requested pipeline mode"
 
       - name: Commit refreshed data and logs
         run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add module8/data/normalized module8/metadata module8/logs
-          if git diff --cached --quiet; then
-            echo "No refreshed artifacts to commit"
-          else
-            git commit -m "Refresh normalized data"
-            git push
-          fi
+          # TODO: Commit generated data, metadata, and logs only when they changed.
+          echo "Commit refreshed artifacts when present"
