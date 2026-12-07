@@ -1,3 +1,7 @@
+# Automates the data pipeline: runs module8/scripts/refresh.py daily at 06:00 UTC,
+# or backfill.py / refresh.py on demand (Actions -> Run workflow -> mode).
+# API credentials come from repository secrets DATA_API_BASE_URL and DATA_API_TOKEN.
+# Afterwards only generated data, metadata and logs are committed back to the repo.
 name: Data Refresh
 
 on:
@@ -17,6 +21,10 @@ on:
 permissions:
   contents: write
 
+concurrency:
+  group: data-refresh
+  cancel-in-progress: false
+
 jobs:
   refresh:
     runs-on: ubuntu-latest
@@ -34,11 +42,25 @@ jobs:
           python-version: "3.12"
 
       - name: Run selected pipeline mode
+        env:
+          MODE: ${{ github.event.inputs.mode || 'refresh' }}
         run: |
-          # TODO: Run backfill for manual backfill requests and refresh otherwise.
-          echo "Select and run the requested pipeline mode"
+          if [ "$MODE" = "backfill" ]; then
+            python3 module8/scripts/backfill.py
+          else
+            python3 module8/scripts/refresh.py
+          fi
 
       - name: Commit refreshed data and logs
+        if: always()
         run: |
-          # TODO: Commit generated data, metadata, and logs only when they changed.
-          echo "Commit refreshed artifacts when present"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add module8/data module8/metadata module8/logs
+          if git diff --cached --quiet; then
+            echo "No changes to commit"
+          else
+            git commit -m "chore: data refresh $(date -u +%Y-%m-%dT%H:%M:%SZ)"
+            git pull --rebase
+            git push
+          fi
