@@ -4,3 +4,5 @@
 {"timestamp": "2026-12-07T16:45:26+00:00", "series": "daily_orders", "mode": "backfill", "new_records": 31, "success": true, "warnings": [], "outcome": "appended"}
 {"timestamp": "2026-12-07T16:50:18+00:00", "series": "daily_revenue", "mode": "refresh", "new_records": 0, "success": true, "warnings": ["no new data"], "outcome": "skipped"}
 {"timestamp": "2026-12-07T16:50:18+00:00", "series": "daily_orders", "mode": "refresh", "new_records": 0, "success": true, "warnings": ["no new data"], "outcome": "skipped"}
+{"timestamp": "2026-12-07T17:01:57+00:00", "series": "daily_revenue", "mode": "refresh", "new_records": 5, "success": true, "warnings": [], "outcome": "appended"}
+{"timestamp": "2026-12-07T17:01:57+00:00", "series": "daily_orders", "mode": "refresh", "new_records": 5, "success": true, "warnings": [], "outcome": "appended"}
