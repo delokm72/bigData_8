@@ -8,3 +8,5 @@
 {"timestamp": "2026-12-07T17:01:57+00:00", "series": "daily_orders", "mode": "refresh", "new_records": 5, "success": true, "warnings": [], "outcome": "appended"}
 {"timestamp": "2026-12-07T17:05:23+00:00", "series": "daily_revenue", "mode": "refresh", "new_records": 0, "success": true, "warnings": ["no new data"], "outcome": "skipped"}
 {"timestamp": "2026-12-07T17:05:24+00:00", "series": "daily_orders", "mode": "refresh", "new_records": 0, "success": true, "warnings": ["no new data"], "outcome": "skipped"}
+{"timestamp": "2026-12-07T17:08:33+00:00", "series": "daily_revenue", "mode": "refresh", "new_records": 0, "success": false, "warnings": ["row 4: missing value for 2024-02-10", "quality check failed; append skipped"], "outcome": "skipped"}
+{"timestamp": "2026-12-07T17:08:33+00:00", "series": "daily_orders", "mode": "refresh", "new_records": 0, "success": false, "warnings": ["row 4: missing value for 2024-02-10", "quality check failed; append skipped"], "outcome": "skipped"}
