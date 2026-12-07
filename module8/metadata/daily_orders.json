@@ -1,11 +1,13 @@
 {
   "series_name": "daily_orders",
   "mode": "refresh",
-  "last_run_at": "2026-12-07T17:01:57+00:00",
-  "last_outcome": "appended",
+  "last_run_at": "2026-12-07T17:05:24+00:00",
+  "last_outcome": "skipped",
   "success": true,
-  "last_success_at": "2026-12-07T17:01:57+00:00",
+  "last_success_at": "2026-12-07T17:05:24+00:00",
   "last_observation_date": "2024-02-05",
   "row_count": 36,
-  "warnings": []
+  "warnings": [
+    "no new data"
+  ]
 }
