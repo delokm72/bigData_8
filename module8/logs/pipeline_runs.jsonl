@@ -1,0 +1,2 @@
+{"timestamp": "2026-12-07T16:39:46+00:00", "series": "daily_revenue", "mode": "refresh", "new_records": 0, "success": false, "warnings": ["No previous observation in metadata; run backfill first"], "outcome": "failed"}
+{"timestamp": "2026-12-07T16:39:46+00:00", "series": "daily_orders", "mode": "refresh", "new_records": 0, "success": false, "warnings": ["No previous observation in metadata; run backfill first"], "outcome": "failed"}

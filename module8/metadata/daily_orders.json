@@ -1,0 +1,14 @@
+{
+  "series_name": "daily_orders",
+  "mode": "refresh",
+  "last_run_at": "2026-12-07T16:39:46+00:00",
+  "last_outcome": "failed",
+  "success": false,
+  "last_success_at": null,
+  "last_observation_date": null,
+  "row_count": 0,
+  "warnings": [
+    "No previous observation in metadata; run backfill first"
+  ],
+  "last_error": "No previous observation in metadata; run backfill first"
+}
