@@ -1,7 +1,7 @@
 {
   "series_name": "daily_revenue",
   "mode": "refresh",
-  "last_run_at": "2026-12-08T17:42:29+00:00",
+  "last_run_at": "2026-12-09T20:00:29+00:00",
   "last_outcome": "failed",
   "success": false,
   "last_success_at": "2026-12-07T17:05:23+00:00",
